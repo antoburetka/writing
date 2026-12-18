@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стихи и заметки</title>
+<meta name="claude:search" content="Минималистичный личный сайт со стихами и короткими заметками на русском языке. Список стихотворений по годам, каждое открывается отдельной страницей с переходами раньше и позже. Моноширинный шрифт, пиксельные заголовки, чёрное на белом с одним морским голубым акцентом. Похоже на поэтический блог или цифровой сборник.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#ececec);--mute:light-dark(#8a8a8a,#7a7a7a);--line:light-dark(#e6e6e6,#262626);--acc:light-dark(#0a8fb0,#3cc4e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Fira Code",ui-monospace,Menlo,Consolas,monospace;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:clamp(32px,8vw,88px) max(20px,env(safe-area-inset-left,0px)) 80px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3,.px{font-family:Silkscreen,"Fira Code",monospace;font-weight:400;letter-spacing:0}
+header{margin-bottom:56px}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:0 0 20px}
+h1 b{display:inline-block;width:.5em;height:.9em;background:var(--acc);vertical-align:-.08em;margin-left:.12em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){h1 b{animation:none}}
+.tabs{display:flex;gap:24px;font-family:Silkscreen,monospace;font-size:14px}
+.tabs a{color:var(--mute);padding:10px 0}
+.tabs a:hover{color:var(--ink)}
+.tabs sup{color:var(--acc);font-size:11px;margin-left:2px}
+h3{font-size:14px;color:var(--mute);margin:40px 0 8px}
+ol{list-style:none;margin:0;padding:0}
+li a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-bottom:1px dashed var(--line)}
+li a span{overflow-wrap:anywhere}
+li a::before{content:"";flex:none;width:6px;height:6px;background:var(--ink);align-self:center;margin-right:-4px;opacity:0}
+li a:hover::before{opacity:1;background:var(--acc)}
+li a:hover span{color:var(--acc)}
+li time{flex:none;color:var(--mute);font-size:13px}
+#notes{margin-top:72px}
+#notes>h2{font-size:20px;margin:0}
+article{display:none}
+article:target{display:block}
+body:has(article:target) .idx{display:none}
+article h2{font-size:clamp(24px,6vw,34px);line-height:1.1;margin:0 0 10px;overflow-wrap:anywhere}
+article>time{display:block;color:var(--mute);font-size:13px;margin-bottom:40px}
+.t p{margin:0 0 1.4em;white-space:pre-wrap}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:56px;padding-top:20px;border-top:1px dashed var(--line);font-family:Silkscreen,monospace;font-size:13px}
+.pn a{padding:10px 0;color:var(--mute)}
+.pn a:hover{color:var(--acc)}
+footer{margin-top:96px;color:var(--mute);font-size:13px}
+footer i{display:inline-block;width:8px;height:8px;background:var(--acc);margin-right:8px}
+</style>
+</head>
+<body>
+<main id="top">
+<header class="idx">
+<h1>стихи<br>и заметки<b></b></h1>
+<nav class="tabs"><a href="#poems">стихи<sup>{{NP}}</sup></a><a href="#notes">заметки<sup>{{NN}}</sup></a></nav>
+</header>
+<section id="poems" class="idx">
+{{POEMS}}
+</section>
+<section id="notes" class="idx">
+<h2>заметки</h2>
+{{NOTES}}
+</section>
+{{ARTICLES}}
+<footer><i></i>2022–2026</footer>
+</main>
+</body>
+</html>
